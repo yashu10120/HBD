@@ -526,7 +526,7 @@ body {
 }
 
 /* Mobile Responsive Styles */
-/*@media (max-width: 600px) { 
+@media (max-width: 600px) { 
   body {
     font-size: 14px;
     padding: 10px;
@@ -572,7 +572,7 @@ body {
     margin-top: 10px;
   }
 
-  .emoji-box span {
+  /* .emoji-box span { 
     font-size: 1.5em;
     margin: 8px;
   }
@@ -598,13 +598,13 @@ body {
   }
 /* } 
 /* Mobile adjustments */
-@media (max-width: 650px) {
-  body {
+@media (max-width: 728px) {
+  /* body { 
     font-family: 'Comic Sans MS', cursive, sans-serif;
     height: auto;
     padding: 10px;
     background: linear-gradient(to bottom right, #ffc0cb, #ffb6c1);
-  }
+  } */
 
   .gift-box {
     width: 140px;
