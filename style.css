@@ -411,9 +411,9 @@ body {
     width: 20%;
     font-size: 0.9em;
   }
-  /* #nameInput{
+  #nameSubmit{
     width: 50%;
-  } */
+  } 
 
   .name-dialog button,
   #choiceButtons button,
