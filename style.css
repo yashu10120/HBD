@@ -432,7 +432,6 @@ body {
     transform: none; /* remove 3D tilt for mobile */
     width: 100%;
   }
-
   .gallery-item {
     width: 90px;
   }
