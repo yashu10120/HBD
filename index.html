@@ -79,7 +79,7 @@
       </div>
 
       <!-- Hidden photo gallery -->
-      <div class="gallery-container hidden" id="photoGallery">
+      <div class="gallery-container hidden" id="photoGallery" >
         <div class="gallery-item"><img src="images/img.jpeg" alt="Photo 1" /></div>
         <div class="gallery-item"><img src="images/img2.jpeg" alt="Photo 2" /></div>
         <div class="gallery-item"><img src="images/img3.jpeg" alt="Photo 3" /></div>
@@ -87,6 +87,7 @@
         <div class="gallery-item"><img src="images/img.jpeg" alt="Photo 5" /></div>
         <div class="gallery-item"><img src="images/img3.jpeg" alt="Photo 6" /></div>
         <div class="gallery-item"><img src="images/img2.jpeg" alt="Photo 7" /></div>
+        <h2 id="sphereCenterText">Happy Birthday cutie!</h2>
         <div class="gallery-item"><img src="images/img.jpeg" alt="Photo 7" /></div>
         <div class="gallery-item"><img src="images/img3.jpeg" alt="Photo 7" /></div>
         <div class="gallery-item"><img src="images/img4.jpeg" alt="Photo 7" /></div>
@@ -103,13 +104,13 @@
 let userName = "";
 
 document.addEventListener("DOMContentLoaded", function () {
-  // Gift click
+  // Gift click → show name dialog
   document.getElementById("giftSection").addEventListener("click", function () {
     document.getElementById("giftSection").classList.add("hidden");
     document.getElementById("nameDialog").classList.remove("hidden");
   });
 
-  // Name submit
+  // Name submit → show birthday screen
   document.getElementById("nameSubmit").addEventListener("click", function () {
     userName = document.getElementById("nameInput").value.trim();
     if (userName === "") {
@@ -117,21 +118,18 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
     document.getElementById("nameDialog").classList.add("hidden");
-    const birthdayScreen = document.getElementById("birthdayScreen");
-    birthdayScreen.classList.remove("hidden");
-    birthdayScreen.classList.add("show-birthday");
+    document.getElementById("birthdayScreen").classList.remove("hidden");
+    document.getElementById("birthdayScreen").classList.add("show-birthday");
     document.getElementById("birthdayTitle").textContent = `Happy Birthday, ${userName}!!`;
   });
 
-  // Tap to continue → go to final message screen with typing effect
+  // Tap to continue → final message screen
   document.getElementById("messageBox").addEventListener("click", function () {
     document.getElementById("birthdayScreen").classList.add("hidden");
-    const finalMessageScreen = document.getElementById("finalMessageScreen");
-    finalMessageScreen.classList.remove("hidden");
-    finalMessageScreen.classList.add("show-final");
+    document.getElementById("finalMessageScreen").classList.remove("hidden");
+    document.getElementById("finalMessageScreen").classList.add("show-final");
     document.getElementById("finalTitle").textContent = `Happy Birthday, ${userName}!`;
 
-    // Typing effect
     const text = "Do you know what makes today extra special?";
     const typingText = document.getElementById("typingText");
     typingText.textContent = "";
@@ -141,105 +139,171 @@ document.addEventListener("DOMContentLoaded", function () {
       if (i < text.length) {
         typingText.textContent += text.charAt(i);
         i++;
-        setTimeout(typeWriter, 50); // typing speed
+        setTimeout(typeWriter, 50);
       } else {
-        // Show Yes/No buttons after typing finishes
         document.getElementById("choiceButtons").classList.remove("hidden");
       }
     }
     typeWriter();
   });
 
-// Helper function for typing effect
-function typeWriter(text, elementId, callback) {
-  const element = document.getElementById(elementId);
-  element.textContent = "";
-  let i = 0;
-
-  function typing() {
-    if (i < text.length) {
-      element.textContent += text.charAt(i);
-      i++;
-      setTimeout(typing, 100); // typing speed (50ms per character)
-    } else {
-      if (callback) callback(); // run callback after typing finishes
+  // Typing helper
+  function typeWriter(text, elementId, callback) {
+    const element = document.getElementById(elementId);
+    element.textContent = "";
+    let i = 0;
+    function typing() {
+      if (i < text.length) {
+        element.textContent += text.charAt(i);
+        i++;
+        setTimeout(typing, 100);
+      } else {
+        if (callback) callback();
+      }
     }
+    typing();
   }
-  typing();
-}
 
-// Yes choice
-document.getElementById("yesBtn").addEventListener("click", function () {
-  document.getElementById("choiceButtons").classList.add("hidden");
-  typeWriter("It's your 20th birthday! 🎉 💖", "finalAnswer", function () {
-    document.getElementById("continueBtn").classList.remove("hidden"); // show continue after typing
+  // Yes/No choices
+  document.getElementById("yesBtn").addEventListener("click", function () {
+    document.getElementById("choiceButtons").classList.add("hidden");
+    typeWriter("It's your 20th birthday! 🎉 💖", "finalAnswer", function () {
+      document.getElementById("continueBtn").classList.remove("hidden");
+    });
   });
-});
 
-// No choice
-document.getElementById("noBtn").addEventListener("click", function () {
-  document.getElementById("choiceButtons").classList.add("hidden");
-  typeWriter("It’s the day the world got brighter — because you were born.🌍✨ 😁 💖", "finalAnswer", function () {
-    document.getElementById("continueBtn").classList.remove("hidden"); // show continue after typing
+  document.getElementById("noBtn").addEventListener("click", function () {
+    document.getElementById("choiceButtons").classList.add("hidden");
+    typeWriter("It’s the day the world got brighter — because you were born.🌍✨ 😁 💖", "finalAnswer", function () {
+      document.getElementById("continueBtn").classList.remove("hidden");
+    });
   });
-});
 
+  // Continue → emoji screen
+  document.getElementById("continueBtn").addEventListener("click", function () {
+    document.getElementById("finalMessageScreen").classList.add("hidden");
+    document.getElementById("emojiScreen").classList.remove("hidden");
+    document.getElementById("emojiScreen").classList.add("show-emoji");
+    document.getElementById("emojiTitle").textContent = `Tap here for your birthday surprise, ${userName}! 🎉`;
+  });
 
-// Continue button → go to emoji screen
-document.getElementById("continueBtn").addEventListener("click", function () {
-  document.getElementById("finalMessageScreen").classList.add("hidden");
-  const emojiScreen = document.getElementById("emojiScreen");
-  emojiScreen.classList.remove("hidden");
-  emojiScreen.classList.add("show-emoji");
-  document.getElementById("emojiTitle").textContent = `Tap here for your birthday surprise, ${userName}! 🎉`;
-});
+  // Show gallery screen
+  window.showGallery = function () {
+    document.getElementById("emojiScreen").classList.add("hidden");
+    document.getElementById("galleryScreen").classList.remove("hidden");
+    document.getElementById("galleryScreen").classList.add("show-gallery");
+    document.getElementById("galleryName").textContent = userName;
+  };
 
-
-  // Attach click to GIF itself for reveal
+  // Cat GIF click → reveal upright photo circle
   const catGif = document.querySelector(".cat-gif");
   if (catGif) {
-    catGif.addEventListener("click", revealPhotos);
+    catGif.addEventListener("click", function () {
+      revealStandingCircle();
+    });
   }
-});
 
-// Show gallery screen
-function showGallery() {
-  document.getElementById("emojiScreen").classList.add("hidden");
-  const galleryScreen = document.getElementById("galleryScreen");
-  galleryScreen.classList.remove("hidden");
-  galleryScreen.classList.add("show-gallery");
-  document.getElementById("galleryName").textContent = userName;
-}
-
-function revealPhotos() {
+  function revealStandingCircle() {
   const gallery = document.getElementById("photoGallery");
-  const items = gallery.querySelectorAll(".gallery-item");
   gallery.classList.remove("hidden");
+  gallery.classList.add("circle-container");
+
+  const photos = gallery.querySelectorAll(".gallery-item");
+  const total = photos.length;
+  const radius = 310;
+  const angleStep = (2 * Math.PI) / total;
 
   let delay = 0;
-  items.forEach((item) => {
-    item.style.opacity = "0";
+
+  photos.forEach((photo, index) => {
     setTimeout(() => {
-      item.style.opacity = "1";
-      item.style.transition = "opacity 0.8s ease";
+      const angle = index * angleStep;
+      const x = Math.cos(angle) * radius;
+      const y = Math.sin(angle) * radius;
+
+      photo.style.position = "absolute";
+      photo.style.left = `${250 + x}px`;
+      photo.style.top = `${250 + y}px`;
+      photo.style.opacity = "1";
+      photo.style.transform = `translate(-50%, -50%) scale(0.8)`;
+      photo.style.transition = "transform 0.5s ease, opacity 0.5s ease";
+
+      setTimeout(() => {
+        photo.style.transform = `translate(-50%, -50%) scale(1)`;
+      }, 100);
     }, delay);
-    delay += 500; // staggered reveal
+
+    delay += 300;
   });
 
-  // Hide GIF and texts after opening
+  // After all photos appear → show name + blast
+  setTimeout(() => {
+    const centerText = document.getElementById("sphereCenterText");
+    if (centerText) {
+      centerText.classList.remove("hidden");
+      centerText.innerHTML = `<h1>HAPPY BIRTHDAY</h1><h2>${userName}</h2>`;
+      // centerText.classList.add("fade-in");
+
+      // 🎉 Trigger confetti and flowers
+      triggerBlast();
+    }
+  }, delay + 500);
+
+  // Hide cat gif and text
   const catGif = document.querySelector(".cat-gif");
-  if (catGif) {
-    catGif.style.display = "none";
-  }
+  if (catGif) catGif.style.display = "none";
   const clickText = document.querySelector(".click-to-open");
-  if (clickText) {
-    clickText.style.display = "none";
-  }
+  if (clickText) clickText.style.display = "none";
   const galleryTitle = document.getElementById("galleryTitle");
-  if (galleryTitle) {
-    galleryTitle.style.display = "none";
-  }
+  if (galleryTitle) galleryTitle.style.display = "none";
+
+  // Mouse rotation
+  const container = document.querySelector(".circle-container");
+  document.addEventListener("mousemove", function (e) {
+    const x = e.clientX / window.innerWidth - 0.5;
+    const y = e.clientY / window.innerHeight - 0.5;
+    container.style.transform = `rotateX(${y * 30}deg) rotateY(${x * 30}deg)`;
+  });
 }
-  </script>
+
+// 🎉 Flower + Confetti Blast
+function triggerBlast() {
+  const blastContainer = document.createElement("div");
+  blastContainer.className = "blast-container";
+  document.body.appendChild(blastContainer);
+
+  const motions = ["slow", "fast", "curveLeft", "curveRight","slow", "fast", "curveLeft", "curveRight"];
+const shapes = ["circle", "rect", "petal", "star","circle", "rect", "petal", "star"];
+
+for (let i = 0; i < 180; i++) {
+  const particle = document.createElement("div");
+  const shape = shapes[Math.floor(Math.random() * shapes.length)];
+  const motion = motions[Math.floor(Math.random() * motions.length)];
+  particle.className = `blast-particle ${shape} ${motion}`;
+
+  particle.style.left = `${Math.random() * 100}%`;
+  particle.style.top = `${Math.random() * 20}%`;
+
+  const size = 12 + Math.random() * 20;
+  particle.style.width = `${size}px`;
+  particle.style.height = `${size}px`;
+
+  const colors = ["#ffb6c1", "#ffd700", "#add8e6", "#ffffff", "#90ee90","#ffb6c1", "#ffd700", "#add8e6", "#ffffff", "#90ee90"];
+  particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+  particle.style.animationDelay = `${Math.random()}s`;
+
+  blastContainer.appendChild(particle);
+}
+
+  // Remove after animation
+  setTimeout(() => {
+    blastContainer.remove();
+  }, 10000);
+}
+
+});
+
+</script>
 </body>
 </html>
