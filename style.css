@@ -572,7 +572,7 @@ body {
     margin-top: 10px;
   }
 
-  /* .emoji-box span { 
+  .emoji-box span { 
     font-size: 1.5em;
     margin: 8px;
   }
@@ -582,7 +582,7 @@ body {
     justify-content: center;
     gap: 15px;
     transform: none; /* remove 3D tilt for mobile */
-    /* width: 100%; 
+     width: 100%; 
   }
 
   .gallery-item {
@@ -596,8 +596,8 @@ body {
   .tap {
     font-size: 0.9em;
   }
-/* } 
-/* Mobile adjustments */
+ } 
+/* Mobile adjustments 
 @media (max-width: 728px) {
   /* body { 
     font-family: 'Comic Sans MS', cursive, sans-serif;
@@ -606,7 +606,7 @@ body {
     background: linear-gradient(to bottom right, #ffc0cb, #ffb6c1);
   } */
 
-  .gift-box {
+  /* .gift-box { 
     width: 140px;
     height: 140px;
     border-radius: 15px;
@@ -645,7 +645,7 @@ body {
     margin: 15px 0 25px 0;
   }
 
-  /* Circle container smaller for mobile */
+  /* Circle container smaller for mobile 
   .circle-container {
     width: 320px;
     height: 320px;
@@ -664,7 +664,7 @@ body {
     font-size: 1.2em;
   }
 
-  /* Buttons smaller */
+  /* Buttons smaller 
   #choiceButtons button,
   #continueBtn {
     padding: 8px 15px;
