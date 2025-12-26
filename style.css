@@ -598,7 +598,7 @@ body {
   }
 /* } 
 /* Mobile adjustments */
-@media (max-width: 768px) {
+@media (max-width: 650px) {
   body {
     font-family: 'Comic Sans MS', cursive, sans-serif;
     height: auto;
