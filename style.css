@@ -408,12 +408,12 @@ body {
   }
 
   .name-dialog input {
-    width: 20%;
+    width: 80%;
     font-size: 0.9em;
   }
-  #nameSubmit{
+  /* #nameSubmit{
     width: 100%;
-  } 
+  }  */
 
   .name-dialog button,
   #choiceButtons button,
