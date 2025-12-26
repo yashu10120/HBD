@@ -412,7 +412,7 @@ body {
     font-size: 0.9em;
   }
   #nameSubmit{
-    width: 50%;
+    width: 100%;
   } 
 
   .name-dialog button,
