@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open the Gift</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background">
+    <!-- Gift Section -->
+    <div class="gift-section" id="giftSection">
+      <div class="gift-box">
+        <div class="ribbon"></div>
+        <!-- <img src="images/giphy4.gif" alt="Cute Cat with Gift" class="cat-image" /> -->
+        <div class="hearts">
+          <div class="heart"></div>
+          <div class="heart"></div>
+          <div class="heart"></div>
+        </div>
+      </div>
+      <div class="caption">Open the gift, cutie :3</div>
+    </div>
+
+    <!-- Name Dialog -->
+    <div class="name-dialog hidden" id="nameDialog">
+      <p class="prompt">What's your beautiful name?</p>
+      <input type="text" id="nameInput" placeholder="Type your name..." />
+      <button id="nameSubmit">OK</button>
+    </div>
+
+    <!-- Birthday Screen -->
+    <div class="birthday-screen hidden" id="birthdayScreen">
+      <img src="images/hbd.gif" alt="Cute Cat with Gift" class="cat-image" />
+      <h2 id="birthdayTitle">Happy Birthday!!</h2>
+      <div class="message-box" id="messageBox">
+        <p>🎉 Happy Birthday, gorgeous! Today is all about celebrating you.</p>
+        <p class="tap">Tap to continue the celebration!</p>
+      </div>
+    </div>
+
+    <!-- Final Message Screen -->
+<div class="final-message-screen hidden" id="finalMessageScreen">
+  <img src="images/giphy2.gif" alt="Cute Cat with Gift" class="cat-image" />
+  <h2 id="finalTitle">Happy Birthday!</h2>
+  <div class="final-box">
+    <p id="typingText"></p>
+    <div id="choiceButtons" class="hidden">
+      <button id="yesBtn" class="cons">Yes</button>
+      <button id="noBtn" class="cons">No</button>
+    </div>
+    <p id="finalAnswer"></p>
+    <!-- Continue button (hidden initially) -->
+    <button id="continueBtn" class="cons hidden">Continue</button>
+  </div>
+</div>
+
+    <!-- Emoji Surprise Screen -->
+    <div class="emoji-screen hidden" id="emojiScreen">
+      <img src="images/giphy3.gif" alt="Cute Cat with Gift" class="cat-image" />
+      <h2 id="emojiTitle">Tap here for your birthday surprise! 🎉</h2>
+      <div class="emoji-box">
+        <span onclick="showGallery()">🎁</span>
+        <span onclick="showGallery()">🎂</span>
+        <span onclick="showGallery()">🥳</span>
+        <span onclick="showGallery()">❤️</span>
+        <span onclick="showGallery()">😻</span>
+      </div>
+    </div>
+
+    <!-- Photo Reveal Screen -->
+    <div class="gallery-screen hidden" id="galleryScreen">
+      <h2 id="galleryTitle">Here's your birthday surprise, <span id="galleryName"></span>! 🎉</h2>
+      
+      <!-- Cat GIF as the gift -->
+      <div class="gift-box-container">
+        <img src="images/giphy.gif" alt="Cute Cat with Gift" class="cat-gif" />
+        <p class="click-to-open">Click the gift to open 🎁</p>
+      </div>
+
+      <!-- Hidden photo gallery -->
+      <div class="gallery-container hidden" id="photoGallery">
+        <div class="gallery-item"><img src="images/img.jpeg" alt="Photo 1" /></div>
+        <div class="gallery-item"><img src="images/img2.jpeg" alt="Photo 2" /></div>
+        <div class="gallery-item"><img src="images/img3.jpeg" alt="Photo 3" /></div>
+        <div class="gallery-item"><img src="images/img4.jpeg" alt="Photo 4" /></div>
+        <div class="gallery-item"><img src="images/img.jpeg" alt="Photo 5" /></div>
+        <div class="gallery-item"><img src="images/img3.jpeg" alt="Photo 6" /></div>
+        <div class="gallery-item"><img src="images/img2.jpeg" alt="Photo 7" /></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+let userName = "";
+
+document.addEventListener("DOMContentLoaded", function () {
+  // Gift click
+  document.getElementById("giftSection").addEventListener("click", function () {
+    document.getElementById("giftSection").classList.add("hidden");
+    document.getElementById("nameDialog").classList.remove("hidden");
+  });
+
+  // Name submit
+  document.getElementById("nameSubmit").addEventListener("click", function () {
+    userName = document.getElementById("nameInput").value.trim();
+    if (userName === "") {
+      alert("Please enter your name 💖");
+      return;
+    }
+    document.getElementById("nameDialog").classList.add("hidden");
+    const birthdayScreen = document.getElementById("birthdayScreen");
+    birthdayScreen.classList.remove("hidden");
+    birthdayScreen.classList.add("show-birthday");
+    document.getElementById("birthdayTitle").textContent = `Happy Birthday, ${userName}!!`;
+  });
+
+  // Tap to continue → go to final message screen with typing effect
+  document.getElementById("messageBox").addEventListener("click", function () {
+    document.getElementById("birthdayScreen").classList.add("hidden");
+    const finalMessageScreen = document.getElementById("finalMessageScreen");
+    finalMessageScreen.classList.remove("hidden");
+    finalMessageScreen.classList.add("show-final");
+    document.getElementById("finalTitle").textContent = `Happy Birthday, ${userName}!`;
+
+    // Typing effect
+    const text = "Do you know what makes today extra special?";
+    const typingText = document.getElementById("typingText");
+    typingText.textContent = "";
+    let i = 0;
+
+    function typeWriter() {
+      if (i < text.length) {
+        typingText.textContent += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50); // typing speed
+      } else {
+        // Show Yes/No buttons after typing finishes
+        document.getElementById("choiceButtons").classList.remove("hidden");
+      }
+    }
+    typeWriter();
+  });
+
+// Helper function for typing effect
+function typeWriter(text, elementId, callback) {
+  const element = document.getElementById(elementId);
+  element.textContent = "";
+  let i = 0;
+
+  function typing() {
+    if (i < text.length) {
+      element.textContent += text.charAt(i);
+      i++;
+      setTimeout(typing, 100); // typing speed (50ms per character)
+    } else {
+      if (callback) callback(); // run callback after typing finishes
+    }
+  }
+  typing();
+}
+
+// Yes choice
+document.getElementById("yesBtn").addEventListener("click", function () {
+  document.getElementById("choiceButtons").classList.add("hidden");
+  typeWriter("It's your 20th birthday! 🎉 💖", "finalAnswer", function () {
+    document.getElementById("continueBtn").classList.remove("hidden"); // show continue after typing
+  });
+});
+
+// No choice
+document.getElementById("noBtn").addEventListener("click", function () {
+  document.getElementById("choiceButtons").classList.add("hidden");
+  typeWriter("It’s the day the world got brighter — because you were born.🌍✨ 😁 💖", "finalAnswer", function () {
+    document.getElementById("continueBtn").classList.remove("hidden"); // show continue after typing
+  });
+});
+
+
+// Continue button → go to emoji screen
+document.getElementById("continueBtn").addEventListener("click", function () {
+  document.getElementById("finalMessageScreen").classList.add("hidden");
+  const emojiScreen = document.getElementById("emojiScreen");
+  emojiScreen.classList.remove("hidden");
+  emojiScreen.classList.add("show-emoji");
+  document.getElementById("emojiTitle").textContent = `Tap here for your birthday surprise, ${userName}! 🎉`;
+});
+
+
+  // Attach click to GIF itself for reveal
+  const catGif = document.querySelector(".cat-gif");
+  if (catGif) {
+    catGif.addEventListener("click", revealPhotos);
+  }
+});
+
+// Show gallery screen
+function showGallery() {
+  document.getElementById("emojiScreen").classList.add("hidden");
+  const galleryScreen = document.getElementById("galleryScreen");
+  galleryScreen.classList.remove("hidden");
+  galleryScreen.classList.add("show-gallery");
+  document.getElementById("galleryName").textContent = userName;
+}
+
+function revealPhotos() {
+  const gallery = document.getElementById("photoGallery");
+  const items = gallery.querySelectorAll(".gallery-item");
+  gallery.classList.remove("hidden");
+
+  let delay = 0;
+  items.forEach((item) => {
+    item.style.opacity = "0";
+    setTimeout(() => {
+      item.style.opacity = "1";
+      item.style.transition = "opacity 0.8s ease";
+    }, delay);
+    delay += 500; // staggered reveal
+  });
+
+  // Hide GIF and texts after opening
+  const catGif = document.querySelector(".cat-gif");
+  if (catGif) {
+    catGif.style.display = "none";
+  }
+  const clickText = document.querySelector(".click-to-open");
+  if (clickText) {
+    clickText.style.display = "none";
+  }
+  const galleryTitle = document.getElementById("galleryTitle");
+  if (galleryTitle) {
+    galleryTitle.style.display = "none";
+  }
+}
+  </script>
+</body>
+</html>
